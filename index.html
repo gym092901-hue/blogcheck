@@ -9,6 +9,10 @@
 <meta property="og:title" content="블로그 진단 — 30초 무료 검진">
 <meta property="og:description" content="18개 항목 실측 진단. 점수와 약점 3개를 바로 확인하세요.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://blogcheck.easymoney.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow">
 <style>
 :root{
@@ -454,6 +458,43 @@ footer a{color:var(--green)}
     return c;
   }
 
+  // 홈(목록) 주소면 최신 글 하나를 찾아 그 글을 진단한다.
+  var POST_PATTERNS = [/\/\d{4,}\/?$/, /\/20\d{2}\/\d{2}\//, /\/(entry|posts?|archives)\//i, /[?&]p=\d+/];
+  var NOT_POST = /^\/(category|tag|page|about|contact|privacy|search|author|feed|wp-|login|join|policy|notice|guest|admin)\b/i;
+  function pickPostLink(doc, base){
+    var anchors = Array.prototype.slice.call(doc.querySelectorAll("a[href]")).slice(0, 500);
+    var cands = [];
+    anchors.forEach(function(a){
+      var href = a.getAttribute("href") || "";
+      var abs;
+      try{ abs = new URL(href, base.href); }catch(e){ return; }
+      if(abs.hostname !== base.hostname) return;
+      if(abs.pathname === base.pathname && !abs.search) return;
+      if(abs.hash && abs.pathname === base.pathname) return;
+      if(NOT_POST.test(abs.pathname)) return;
+      cands.push({abs: abs, a: a});
+    });
+    // 1차: 주소 패턴이 명확한 글
+    for(var i = 0; i < cands.length; i++){
+      var t = cands[i].abs.pathname + cands[i].abs.search;
+      if(POST_PATTERNS.some(function(re){ return re.test(t); })) return cands[i].abs;
+    }
+    // 2차: 제목 링크 안에 있는 글 (h2/h3/article 안의 링크, 슬러그 형태)
+    for(var j = 0; j < cands.length; j++){
+      var abs = cands[j].abs, a = cands[j].a;
+      var inTitle = !!a.closest("h1,h2,h3,h4,article");
+      var slug = (abs.pathname.replace(/^\//, "").split("/")[0] || "");
+      var slugLike = slug.length >= 8 && (slug.indexOf("-") >= 0 || /%[0-9A-F]{2}/i.test(slug));
+      if(inTitle && (slugLike || abs.pathname !== "/")) return abs;
+      if(slugLike) return abs;
+    }
+    return null;
+  }
+  function isListPage(url){
+    var p = url.pathname || "/";
+    return p === "/" || /^\/index\.html?$/i.test(p);
+  }
+
   // ---------- 실행 ----------
   function run(){
     clearErr();
@@ -468,10 +509,26 @@ footer a{color:var(--green)}
     fetchHtml(url.href, 25000).then(function(html){
       if(!html || html.length < 500) throw new Error("empty");
       var doc = new DOMParser().parseFromString(html, "text/html");
-      var items = analyze(doc, html, url);
+      if(!isListPage(url)){
+        return {doc: doc, html: html, url: url};
+      }
+      var post = pickPostLink(doc, url);
+      if(!post) return {doc: doc, html: html, url: url};
+      progText.textContent = "최근 글을 찾았어요. 그 글을 진단하는 중…";
+      return fetchHtml(post.href, 25000).then(function(h2){
+        if(!h2 || h2.length < 500) return {doc: doc, html: html, url: url};
+        return {doc: new DOMParser().parseFromString(h2, "text/html"), html: h2, url: post, isPost: true};
+      }, function(){ return {doc: doc, html: html, url: url}; });
+    }).then(function(res){
+      var items = analyze(res.doc, res.html, res.url);
       var score = scoreOf(items);
       endProgress(); goBtn.disabled = false;
-      render(items, score, url);
+      render(items, score, res.url);
+      if(res.isPost){
+        var host = url.hostname;
+        var path = res.url.pathname.length > 42 ? res.url.pathname.slice(0, 42) + "…" : res.url.pathname;
+        $("#siteHost").textContent = host + " · 최근 글 " + path + " 기준";
+      }
     }).catch(function(e){
       endProgress(); goBtn.disabled = false;
       showErr("페이지를 불러오지 못했어요. 주소가 맞는지, 외부 접속이 막혀 있지 않은지 확인해 주세요.");
