@@ -339,19 +339,29 @@ footer a{color:var(--green)}
       freq[w] = (freq[w]||0)+1;
     });
     var top = Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,12);
+    var PART = ["으로서","으로써","에서는","에게는","으로","에서","부터","까지","보다","처럼","라고","라는","만큼","을","를","이","가","은","는","의","에","와","과","로","도","만"];
+    function stem(w){
+      for(var i = 0; i < PART.length; i++){
+        var p = PART[i];
+        if(w.length > p.length + 1 && w.slice(-p.length) === p) return w.slice(0, -p.length);
+      }
+      return w;
+    }
+    var topStem = top.map(stem);
     var titleDesc = title + " " + desc;
-    var matched = top.filter(function(w){ return titleDesc.indexOf(w) >= 0; });
+    var matched = top.filter(function(w, i){ return titleDesc.indexOf(topStem[i]) >= 0; });
     add("keyword","match","제목·설명과 본문 핵심어 일치",9, matched.length >= 1,
         matched.length ? matched.slice(0,3).join(", ") : "불일치");
-    var hasDescKw = desc && top.some(function(w){ return desc.indexOf(w) >= 0; });
+    var hasDescKw = desc && top.some(function(w, i){ return desc.indexOf(topStem[i]) >= 0; });
     add("keyword","desc-kw","설명에 핵심어 포함",5, !!hasDescKw, hasDescKw ? "포함" : "없음");
     var density = bodyLen ? (freq[top[0]]||0) * (top[0]||"").length / bodyLen : 0;
     add("keyword","density","핵심어 반복 적정(0.5~3%)",6, density >= 0.005 && density <= 0.03,
         (density*100).toFixed(1) + "%");
-    add("keyword","title-kw","제목 앞부분에 핵심어",5, !!top.length && title.indexOf(top[0]) >= 0,
-        top.length ? "「" + top[0] + "」" : "—");
+    var titleHit = title && top.slice(0,3).filter(function(w, i){ return title.indexOf(topStem[i]) >= 0; })[0];
+    add("keyword","title-kw","제목 앞부분에 핵심어",5, !!titleHit,
+        titleHit ? "「" + titleHit + "」" : "—");
     add("keyword","alt-kw","이미지 설명에 핵심어",3,
-        imgs.some(function(i){ return top.slice(0,3).some(function(w){ return ((i.getAttribute("alt")||"")).indexOf(w) >= 0; }); }),
+        imgs.some(function(i){ var alt = i.getAttribute("alt")||""; return top.slice(0,3).some(function(w, k){ return alt.indexOf(topStem[k]) >= 0; }); }),
         "이미지 설명 활용");
 
     return items;
