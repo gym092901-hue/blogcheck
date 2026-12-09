@@ -265,7 +265,7 @@ footer a{color:var(--green)}
     var ctrl = new AbortController();
     var tm = setTimeout(function(){ ctrl.abort(); }, timeoutMs || 25000);
     return fetch(PROXY + target, {
-      headers: { "x-respond-with": "html" },
+      headers: { "x-respond-with": "html", "x-no-cache": "true" },
       signal: ctrl.signal,
       cache: "no-store"
     }).then(function(r){
