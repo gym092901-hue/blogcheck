@@ -356,7 +356,7 @@ footer a{color:var(--green)}
     var hasDescKw = desc && top.some(function(w, i){ return desc.indexOf(topStem[i]) >= 0; });
     add("keyword","desc-kw","설명에 핵심어 포함",5, !!hasDescKw, hasDescKw ? "포함" : "없음");
     var density = bodyLen ? (freq[top[0]]||0) * (top[0]||"").length / bodyLen : 0;
-    add("keyword","density","핵심어 반복 적정(0.5~3%)",6, density >= 0.005 && density <= 0.03,
+    add("keyword","density","핵심어 반복 적정(0.5~3%)",6, density >= 0.004 && density <= 0.03,
         (density*100).toFixed(1) + "%");
     var titleHit = title && top.slice(0,3).filter(function(w, i){ return title.indexOf(topStem[i]) >= 0; })[0];
     add("keyword","title-kw","제목 앞부분에 핵심어",5, !!titleHit,
