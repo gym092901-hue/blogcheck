@@ -359,7 +359,7 @@ footer a{color:var(--green)}
     var topStem = top.map(stem);
     // 대표 키워드는 제목의 첫 의미 단어(없으면 본문 최빈어)
     var titleTokens = title.split(/[\s:|·,\-–—()\[\]]+/).filter(function(w){ return w.length >= 2 && !STOP[w] && !/[0-9]/.test(w); });
-    var primary = titleTokens[0] || top[0] || "";
+    var primary = titleTokens.slice(0,6).reduce(function(best, w){ return (!best || w.length > best.length) ? w : best; }, "") || top[0] || "";
     var primaryStem = stem(primary);
     var titleDesc = title + " " + desc;
     var matched = top.filter(function(w, i){ return titleDesc.indexOf(topStem[i]) >= 0; });
