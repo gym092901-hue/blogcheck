@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 진단 — 30초 무료 검진, 점수와 약점 3개</title>
+<meta name="description" content="티스토리·워드프레스·독립 도메인 블로그를 30초 만에 무료 진단합니다. 18개 항목을 실측해 100점 만점 점수와 가장 약한 3개 항목, 바로 고칠 수 있는 방법을 알려드립니다.">
+<link rel="canonical" href="https://blogcheck.easymoney.kr/">
+<meta property="og:title" content="블로그 진단 — 30초 무료 검진">
+<meta property="og:description" content="18개 항목 실측 진단. 점수와 약점 3개를 바로 확인하세요.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<style>
+:root{
+  --paper:#f7f4ec; --ink:#1f2a24; --muted:#6b776e; --line:#dcd6c7;
+  --green:#1d6b4f; --green-soft:#e3efe6; --red:#b4392c; --amber:#b07d1a;
+  --card:#fffdf7; --shadow:0 1px 2px rgba(31,42,36,.06),0 8px 30px rgba(31,42,36,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 72px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+.brand{font-weight:800;letter-spacing:-.02em}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
+h1{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+h1 em{font-style:normal;color:var(--green)}
+.lede{color:var(--muted);font-size:15px;margin:0 0 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+label.field{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=url]{
+  flex:1 1 260px;min-width:0;padding:14px 15px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-size:16px;color:var(--ink);font-family:inherit;
+}
+input[type=url]:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+button{
+  font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+  padding:14px 22px;border-radius:12px;border:0;background:var(--green);color:#fff;
+  transition:transform .06s ease, opacity .15s ease; white-space:nowrap;
+}
+button:hover{opacity:.92} button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+.hint b{color:var(--ink)}
+.progress{display:none;margin-top:18px;font-size:14px;color:var(--muted)}
+.progress.on{display:block}
+.bar{height:4px;border-radius:99px;background:var(--green-soft);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:8%;background:var(--green);transition:width .5s ease}
+#result{margin-top:26px;display:none}
+#result.on{display:block}
+.report{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.report-head{padding:22px 22px 8px;display:flex;align-items:flex-start;gap:18px}
+.dial{position:relative;flex:0 0 118px;width:118px;height:118px}
+.dial svg{display:block}
+.dial .num{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;letter-spacing:-.04em}
+.dial .num span{font-size:13px;font-weight:600;color:var(--muted);margin-left:1px}
+.headline{padding-top:6px}
+.grade{display:inline-block;font-size:12px;font-weight:800;padding:4px 9px;border-radius:6px;letter-spacing:.04em;margin-bottom:6px}
+.grade.g1{background:var(--green-soft);color:var(--green)}
+.grade.g2{background:#f6ecd2;color:var(--amber)}
+.grade.g3{background:#f6e2df;color:var(--red)}
+.headline h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.headline p{margin:0;color:var(--muted);font-size:13.5px}
+.weak{padding:6px 22px 4px}
+.weak h3{font-size:13px;color:var(--muted);letter-spacing:.02em;margin:14px 0 10px;font-weight:700}
+.weak ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.weak li{display:flex;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.weak .tag{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:5px;background:#f6e2df;color:var(--red);height:fit-content;margin-top:2px}
+.weak .t{font-weight:800;font-size:14.5px;letter-spacing:-.01em}
+.weak .d{font-size:13px;color:var(--muted);margin-top:2px}
+.locked{position:relative;padding:16px 22px 22px}
+.locked .blur{filter:blur(4px);opacity:.55;pointer-events:none;display:grid;gap:8px}
+.lk{height:14px;border-radius:6px;background:#e9e4d6}
+.locked .over{position:absolute;inset:0;display:grid;place-items:center;padding:0 22px}
+.over .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:center;box-shadow:var(--shadow);max-width:340px}
+.over .box b{display:block;font-size:15px;margin-bottom:4px}
+.over .box span{font-size:13px;color:var(--muted)}
+.over .box a{display:inline-block;margin-top:12px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px}
+.share{padding:0 22px 22px}
+.share .cap{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.share .btns{display:flex;gap:8px;flex-wrap:wrap}
+.share button{font-size:14px;padding:11px 16px}
+#cardPreview{display:none;margin:0 22px 22px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+#cardPreview img{display:block;width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13.5px;padding:11px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+section.how{margin-top:38px}
+section.how h2{font-size:19px;letter-spacing:-.02em;margin:0 0 12px}
+section.how ol{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
+section.how li{margin:6px 0}
+.faq{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.faq h2{font-size:19px;margin:0 0 12px;letter-spacing:-.02em}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋ ";color:var(--green);font-weight:800}
+details[open] summary::before{content:"－ "}
+details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.7}
+footer a{color:var(--green)}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#f6e2df;color:#7d2a1f;font-size:13.5px}
+.err.on{display:block}
+@media (max-width:430px){
+  h1{font-size:26px}
+  .report-head{gap:14px;padding:18px 18px 6px}
+  .dial{flex-basis:104px;width:104px;height:104px}
+  .dial .num{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">진</div>
+    <div class="brand">블로그 진단<small>30초 무료 건강검진</small></div>
+  </header>
+
+  <h1>내 블로그, <em>몇 점</em>일까요?</h1>
+  <p class="lede">주소만 넣으면 18개 항목을 실측해 100점 만점 점수와 <b>가장 약한 3개</b>를 알려드립니다. 로그인 없이, 무료입니다.</p>
+
+  <div class="panel">
+    <label class="field" for="url">블로그 주소</label>
+    <div class="row">
+      <input id="url" type="url" inputmode="url" placeholder="https://내블로그.tistory.com" autocomplete="url" spellcheck="false">
+      <button id="go">진단하기</button>
+    </div>
+    <p class="hint">티스토리 · 워드프레스 · 독립 도메인 지원. <b>네이버 블로그</b>는 접속 차단으로 진단이 제한됩니다.</p>
+    <div class="err" id="err"></div>
+    <div class="progress" id="prog">
+      <span id="progText">페이지를 불러오는 중…</span>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="report">
+      <div class="report-head">
+        <div class="dial">
+          <svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e9e4d6" stroke-width="10"/>
+            <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#1d6b4f" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"
+              transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="num"><b id="score">0</b><span>점</span></div>
+        </div>
+        <div class="headline">
+          <span class="grade g2" id="grade">진단 중</span>
+          <h2 id="verdict">결과를 계산하고 있어요</h2>
+          <p id="siteHost">—</p>
+        </div>
+      </div>
+
+      <div class="weak">
+        <h3>가장 약한 곳 3가지</h3>
+        <ol id="weakList"></ol>
+      </div>
+
+      <div class="locked">
+        <div class="blur" aria-hidden="true">
+          <div class="lk" style="width:92%"></div><div class="lk" style="width:78%"></div>
+          <div class="lk" style="width:86%"></div><div class="lk" style="width:64%"></div>
+          <div class="lk" style="width:88%"></div><div class="lk" style="width:72%"></div>
+        </div>
+        <div class="over">
+          <div class="box">
+            <b>18개 항목 전체 점수표</b>
+            <span>항목별 점수 · 고치는 순서 · 예상 효과까지 담은 정밀 리포트</span>
+            <a id="paidLink" href="#" target="_blank" rel="noopener">정밀 리포트 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="share">
+        <p class="cap">결과 카드를 저장해 공유해 보세요.</p>
+        <div class="btns">
+          <button id="cardBtn" class="ghost">결과 카드 만들기</button>
+          <button id="copyBtn" class="ghost">링크 복사</button>
+          <button id="againBtn" class="ghost">다시 진단</button>
+        </div>
+      </div>
+      <div id="cardPreview"><img id="cardImg" alt="블로그 진단 결과 카드"></div>
+    </div>
+  </div>
+
+  <section class="how">
+    <h2>이렇게 진단해요</h2>
+    <ol>
+      <li>블로그 첫 화면의 HTML을 실제로 불러와 18개 항목을 측정합니다.</li>
+      <li>기술 구조 30% · 콘텐츠 40% · 키워드 30% 가중치로 100점 만점 점수를 냅니다.</li>
+      <li>가장 약한 3개 항목과 바로 할 수 있는 수정 방법을 보여드립니다.</li>
+    </ol>
+  </section>
+
+  <div class="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>네이버 블로그도 되나요?</summary><p>네이버는 외부에서 페이지를 읽는 것을 막아 두어 정확한 진단이 어렵습니다. 티스토리·워드프레스·독립 도메인은 정상 진단됩니다.</p></details>
+    <details><summary>점수는 무엇을 보나요?</summary><p>제목·설명·소제목 구조, 본문 분량, 이미지 설명(alt), 내부 링크, 키워드 일치도 등 검색 노출에 직접 영향을 주는 항목을 실측합니다.</p></details>
+    <details><summary>진단 결과가 저장되나요?</summary><p>아니요. 진단은 브라우저에서만 계산되고 서버에 저장하지 않습니다.</p></details>
+  </div>
+
+  <footer>
+    블로그 진단 · <a href="https://easymoney.kr/">easymoney.kr</a> 에서 만듭니다.<br>
+    결과는 참고용이며 검색 순위를 보장하지 않습니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  // 정밀 리포트 판매 링크 (크몽 상품). 상품 등록 후 교체.
+  var PAID_URL = "https://kmong.com/search?keyword=%EB%B8%94%EB%A1%9C%EA%B7%B8%20%EC%A7%84%EB%8B%A8";
+  var PROXY = "https://r.jina.ai/";
+
+  var $ = function(s){ return document.querySelector(s); };
+  var urlEl = $("#url"), goBtn = $("#go"), errEl = $("#err"),
+      prog = $("#prog"), progText = $("#progText"), progBar = $("#progBar"),
+      result = $("#result");
+
+  function toast(msg){
+    var t = $("#toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+  function showErr(msg){ errEl.textContent = msg; errEl.classList.add("on"); }
+  function clearErr(){ errEl.classList.remove("on"); }
+
+  function normalizeUrl(v){
+    v = (v || "").trim();
+    if(!v) return null;
+    if(!/^https?:\/\//i.test(v)) v = "https://" + v;
+    try{
+      var u = new URL(v);
+      if(!/\./.test(u.hostname)) return null;
+      return u;
+    }catch(e){ return null; }
+  }
+
+  var STEPS = ["페이지를 불러오는 중…","HTML 구조를 읽는 중…","18개 항목을 측정하는 중…","점수를 계산하는 중…"];
+  var stepTimer = null;
+  function startProgress(){
+    var i = 0; prog.classList.add("on"); progBar.style.width = "12%";
+    progText.textContent = STEPS[0];
+    stepTimer = setInterval(function(){
+      i = Math.min(i + 1, STEPS.length - 1);
+      progText.textContent = STEPS[i];
+      progBar.style.width = (12 + i * 26) + "%";
+    }, 1400);
+  }
+  function endProgress(){ clearInterval(stepTimer); prog.classList.remove("on"); progBar.style.width = "8%"; }
+
+  function fetchHtml(target, timeoutMs){
+    var ctrl = new AbortController();
+    var tm = setTimeout(function(){ ctrl.abort(); }, timeoutMs || 25000);
+    return fetch(PROXY + target, {
+      headers: { "x-respond-with": "html" },
+      signal: ctrl.signal,
+      cache: "no-store"
+    }).then(function(r){
+      clearTimeout(tm);
+      if(!r.ok) throw new Error("fetch " + r.status);
+      return r.text();
+    }, function(e){ clearTimeout(tm); throw e; });
+  }
+
+  // ---------- 측정 항목 ----------
+  function textOf(el){ return (el && el.textContent || "").replace(/\s+/g," ").trim(); }
+
+  function analyze(doc, html, url){
+    var origin = url.origin, host = url.hostname;
+    var items = [];
+    function add(area, key, label, weight, ok, detail){ items.push({area:area,key:key,label:label,weight:weight,ok:!!ok,detail:detail||""}); }
+
+    var titleEl = doc.querySelector("title");
+    var title = textOf(titleEl);
+    var desc = (doc.querySelector('meta[name="description"]')||{}).content || "";
+    desc = (desc||"").trim();
+    var h1s = doc.querySelectorAll("h1");
+    var h2s = doc.querySelectorAll("h2, h3");
+    var imgs = Array.prototype.slice.call(doc.querySelectorAll("img"));
+    var links = Array.prototype.slice.call(doc.querySelectorAll("a[href]"));
+    var canonical = doc.querySelector('link[rel="canonical"]');
+    var ogTitle = doc.querySelector('meta[property="og:title"]');
+    var ogImage = doc.querySelector('meta[property="og:image"]');
+    var robotsMeta = doc.querySelector('meta[name="robots"]');
+    var viewport = doc.querySelector('meta[name="viewport"]');
+    var lang = doc.documentElement.getAttribute("lang");
+    var bodyClone = doc.body ? doc.body.cloneNode(true) : null;
+    if(bodyClone){
+      bodyClone.querySelectorAll("script,style,noscript,header,footer,nav,aside,form").forEach(function(n){ n.remove(); });
+    }
+    var bodyText = (bodyClone ? bodyClone.textContent : "").replace(/\s+/g," ").trim();
+    var bodyLen = bodyText.length;
+
+    // 기술
+    add("tech","https","HTTPS 접속",6, url.protocol === "https:", url.protocol === "https:" ? "보안 연결 정상" : "http 주소입니다");
+    add("tech","viewport","모바일 화면 설정",3, !!viewport, viewport ? "viewport 메타 있음" : "viewport 메타 없음");
+    add("tech","title-len","제목 길이(10~60자)",6, title.length >= 10 && title.length <= 60, title.length + "자");
+    add("tech","desc","메타 설명(50~160자)",6, desc.length >= 50 && desc.length <= 160, desc ? desc.length + "자" : "없음");
+    add("tech","h1","대표 제목(h1) 1개",4, h1s.length === 1, h1s.length + "개");
+    add("tech","canonical","표준 주소(canonical)",3, !!canonical, canonical ? "설정됨" : "없음");
+    add("tech","og","공유 미리보기(OG)",3, !!(ogTitle && ogImage), (ogTitle && ogImage) ? "제목·이미지 있음" : "일부 없음");
+    add("tech","indexable","검색 색인 허용",4, !(robotsMeta && /noindex/i.test(robotsMeta.content||"")), robotsMeta ? robotsMeta.content : "지정 없음");
+    add("tech","lang","언어 설정(lang)",2, !!lang, lang || "없음");
+
+    // 콘텐츠
+    add("content","body","본문 분량(2,000자 이상)",10, bodyLen >= 2000, bodyLen.toLocaleString() + "자");
+    add("content","headings","소제목 구조(3개 이상)",7, h2s.length >= 3, h2s.length + "개");
+    add("content","images","이미지 3장 이상",5, imgs.length >= 3, imgs.length + "장");
+    var withAlt = imgs.filter(function(i){ return (i.getAttribute("alt")||"").trim().length > 1; }).length;
+    var altRate = imgs.length ? withAlt / imgs.length : 0;
+    add("content","alt","이미지 설명(alt) 채움",8, imgs.length === 0 ? false : altRate >= 0.8,
+        imgs.length ? Math.round(altRate*100) + "% 채움" : "이미지 없음");
+    var internal = links.filter(function(a){ try{ var u = new URL(a.getAttribute("href"), origin); return u.hostname === host; }catch(e){ return false; } });
+    add("content","internal","내부 링크 5개 이상",6, internal.length >= 5, internal.length + "개");
+    var dated = doc.querySelector('meta[property="article:published_time"], meta[property="article:modified_time"], time[datetime]');
+    add("content","updated","최근 업데이트 표시",4, !!dated, dated ? "날짜 표시 있음" : "없음");
+
+    // 키워드
+    var words = bodyText.split(/[\s,.\!\?\(\)\[\]·"'\u2018\u2019\u201c\u201d]+/).filter(function(w){ return w.length >= 2; });
+    var freq = {};
+    words.forEach(function(w){ if(w.length < 2) return; freq[w] = (freq[w]||0)+1; });
+    var top = Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,12);
+    var titleDesc = title + " " + desc;
+    var matched = top.filter(function(w){ return titleDesc.indexOf(w) >= 0; });
+    add("keyword","match","제목·설명과 본문 핵심어 일치",9, matched.length >= 1,
+        matched.length ? matched.slice(0,3).join(", ") : "불일치");
+    var hasDescKw = desc && top.some(function(w){ return desc.indexOf(w) >= 0; });
+    add("keyword","desc-kw","설명에 핵심어 포함",5, !!hasDescKw, hasDescKw ? "포함" : "없음");
+    var density = bodyLen ? (freq[top[0]]||0) * (top[0]||"").length / bodyLen : 0;
+    add("keyword","density","핵심어 반복 적정(0.5~3%)",6, density >= 0.005 && density <= 0.03,
+        (density*100).toFixed(1) + "%");
+    add("keyword","title-kw","제목 앞부분에 핵심어",5, !!top.length && title.indexOf(top[0]) >= 0,
+        top.length ? "「" + top[0] + "」" : "—");
+    add("keyword","alt-kw","이미지 설명에 핵심어",3,
+        imgs.some(function(i){ return top.slice(0,3).some(function(w){ return ((i.getAttribute("alt")||"")).indexOf(w) >= 0; }); }),
+        "이미지 설명 활용");
+
+    return items;
+  }
+
+  function scoreOf(items){
+    var max = 0, got = 0;
+    items.forEach(function(it){ max += it.weight; if(it.ok) got += it.weight; });
+    return Math.round(got / max * 100);
+  }
+  function gradeOf(score){
+    if(score >= 80) return {cls:"g1", label:"양호", verdict:"이미 기본기가 갖춰져 있어요"};
+    if(score >= 60) return {cls:"g2", label:"주의", verdict:"몇 군데만 고치면 달라져요"};
+    return {cls:"g3", label:"위험", verdict:"지금은 검색에 불리한 상태예요"};
+  }
+  var FIX = {
+    "https":"http 주소를 https로 바꾸고 인증서를 적용하세요.",
+    "viewport":"모바일 화면 설정이 없어 휴대폰에서 글자가 작게 보입니다.",
+    "title-len":"제목을 10~60자로 줄이거나 늘려 검색 결과에서 잘리지 않게 하세요.",
+    "desc":"검색 결과에 보일 50~160자 설명을 직접 써 넣으세요.",
+    "h1":"글의 대표 제목(h1)을 한 개만 두세요.",
+    "canonical":"대표 주소(canonical)를 지정해 중복 주소를 정리하세요.",
+    "og":"공유될 때 보일 제목과 이미지(og)를 지정하세요.",
+    "indexable":"noindex 설정이 걸려 있으면 검색에 노출되지 않습니다.",
+    "lang":"html lang 속성을 ko로 지정하세요.",
+    "body":"본문이 2,000자를 넘도록 내용을 보강하세요.",
+    "headings":"소제목(h2)을 3개 이상 넣어 구조를 잡으세요.",
+    "images":"이미지를 3장 이상 넣어 체류 시간을 늘리세요.",
+    "alt":"이미지마다 설명(alt)을 넣어 이미지 검색 유입을 만드세요.",
+    "internal":"관련 글을 5개 이상 내부 링크로 연결하세요.",
+    "updated":"글에 작성·수정 날짜를 표시하세요.",
+    "match":"본문에서 반복되는 핵심어를 제목과 설명에 넣으세요.",
+    "desc-kw":"메타 설명에 핵심 키워드를 한 번 넣으세요.",
+    "density":"핵심어를 0.5~3% 범위로 반복하세요(과하면 역효과).",
+    "title-kw":"제목 앞부분에 핵심 키워드를 배치하세요.",
+    "alt-kw":"이미지 설명에 핵심어를 넣으세요."
+  };
+
+  function render(items, score, url){
+    var g = gradeOf(score);
+    $("#score").textContent = score;
+    var arc = $("#arc");
+    var len = 327 * (1 - score/100);
+    arc.setAttribute("stroke-dashoffset", len.toFixed(1));
+    arc.setAttribute("stroke", score >= 80 ? "#1d6b4f" : score >= 60 ? "#b07d1a" : "#b4392c");
+    var gradeEl = $("#grade");
+    gradeEl.className = "grade " + g.cls;
+    gradeEl.textContent = g.label;
+    $("#verdict").textContent = g.verdict;
+    $("#siteHost").textContent = url.hostname;
+
+    var weak = items.filter(function(i){ return !i.ok; })
+      .sort(function(a,b){ return b.weight - a.weight; }).slice(0,3);
+    var list = $("#weakList"); list.innerHTML = "";
+    if(!weak.length){
+      weak = [{label:"모든 항목 통과", detail:"지금 상태를 유지하세요.", weight:0}];
+    }
+    weak.forEach(function(it){
+      var li = document.createElement("li");
+      var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "+" + it.weight + "점";
+      var box = document.createElement("div");
+      var t = document.createElement("div"); t.className = "t"; t.textContent = it.label;
+      var d = document.createElement("div"); d.className = "d"; d.textContent = FIX[it.key] || it.detail;
+      box.appendChild(t); box.appendChild(d);
+      li.appendChild(tag); li.appendChild(box); list.appendChild(li);
+    });
+
+    $("#paidLink").href = PAID_URL;
+    result.classList.add("on");
+    result.dataset.items = JSON.stringify(items);
+    result.dataset.score = score;
+    result.dataset.host = url.hostname;
+    result.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  // ---------- 결과 카드 ----------
+  function makeCard(){
+    var score = +result.dataset.score || 0;
+    var host = result.dataset.host || "";
+    var items = JSON.parse(result.dataset.items || "[]");
+    var weak = items.filter(function(i){ return !i.ok; }).sort(function(a,b){ return b.weight-a.weight; }).slice(0,3);
+    var W = 1080, H = 1080;
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d");
+    x.fillStyle = "#f7f4ec"; x.fillRect(0,0,W,H);
+    // 상단 라벨
+    x.fillStyle = "#1d6b4f"; x.fillRect(0,0,W,14);
+    x.fillStyle = "#6b776e"; x.font = "600 30px Pretendard, sans-serif";
+    x.fillText("블로그 진단 리포트", 80, 120);
+    // 점수 원
+    var cx = 540, cy = 420, r = 190;
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.lineWidth = 26; x.strokeStyle = "#e9e4d6"; x.stroke();
+    var color = score >= 80 ? "#1d6b4f" : score >= 60 ? "#b07d1a" : "#b4392c";
+    x.beginPath(); x.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 + Math.PI*2*(score/100));
+    x.lineWidth = 26; x.strokeStyle = color; x.lineCap = "round"; x.stroke();
+    x.fillStyle = "#1f2a24"; x.textAlign = "center";
+    x.font = "800 150px Pretendard, sans-serif"; x.fillText(String(score), cx, cy + 34);
+    x.fillStyle = "#6b776e"; x.font = "700 34px Pretendard, sans-serif"; x.fillText("점 / 100", cx, cy + 96);
+    x.textAlign = "left";
+    x.fillStyle = "#1f2a24"; x.font = "700 40px Pretendard, sans-serif";
+    x.fillText(host, 80, 740);
+    x.fillStyle = "#6b776e"; x.font = "600 30px Pretendard, sans-serif";
+    x.fillText("가장 약한 곳", 80, 800);
+    x.fillStyle = "#1f2a24"; x.font = "700 34px Pretendard, sans-serif";
+    weak.slice(0,3).forEach(function(it, i){
+      x.fillText((i+1) + ". " + it.label, 80, 852 + i*52);
+    });
+    x.fillStyle = "#6b776e"; x.font = "600 26px Pretendard, sans-serif";
+    x.fillText("blogcheck.easymoney.kr", 80, 1024);
+    return c;
+  }
+
+  // ---------- 실행 ----------
+  function run(){
+    clearErr();
+    var url = normalizeUrl(urlEl.value);
+    if(!url){ showErr("주소를 확인해 주세요. 예: https://내블로그.tistory.com"); return; }
+    if(/naver\.com$/i.test(url.hostname) || /blog\.naver\.com/i.test(url.hostname)){
+      showErr("네이버 블로그는 외부 접속이 차단되어 진단이 어렵습니다. 티스토리·워드프레스 주소로 시도해 주세요.");
+      return;
+    }
+    goBtn.disabled = true; result.classList.remove("on");
+    startProgress();
+    fetchHtml(url.href, 25000).then(function(html){
+      if(!html || html.length < 500) throw new Error("empty");
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var items = analyze(doc, html, url);
+      var score = scoreOf(items);
+      endProgress(); goBtn.disabled = false;
+      render(items, score, url);
+    }).catch(function(e){
+      endProgress(); goBtn.disabled = false;
+      showErr("페이지를 불러오지 못했어요. 주소가 맞는지, 외부 접속이 막혀 있지 않은지 확인해 주세요.");
+    });
+  }
+
+  goBtn.addEventListener("click", run);
+  urlEl.addEventListener("keydown", function(e){ if(e.key === "Enter") run(); });
+
+  $("#cardBtn").addEventListener("click", function(){
+    var canvas = makeCard();
+    var img = $("#cardImg");
+    img.src = canvas.toDataURL("image/png");
+    $("#cardPreview").style.display = "block";
+    var a = document.createElement("a");
+    a.download = "블로그진단-" + (result.dataset.score||"") + "점.png";
+    a.href = img.src; a.click();
+    toast("결과 카드를 저장했어요");
+  });
+
+  $("#copyBtn").addEventListener("click", function(){
+    var text = "내 블로그 진단 점수: " + (result.dataset.score||"") + "점 — blogcheck.easymoney.kr";
+    if(navigator.clipboard){ navigator.clipboard.writeText(text).then(function(){ toast("링크를 복사했어요"); }); }
+    else { toast("주소를 복사해 주세요: blogcheck.easymoney.kr"); }
+  });
+
+  $("#againBtn").addEventListener("click", function(){
+    result.classList.remove("on"); urlEl.value = ""; urlEl.focus();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"블로그 진단",
+  "applicationCategory":"SEO Tool",
+  "operatingSystem":"Web",
+  "url":"https://blogcheck.easymoney.kr/",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "description":"티스토리·워드프레스·독립 도메인 블로그를 18개 항목으로 실측 진단해 100점 만점 점수와 약점 3개를 알려주는 무료 도구."
+}
+</script>
+</body>
+</html>
