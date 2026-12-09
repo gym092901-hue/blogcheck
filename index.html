@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>블로그 진단 — 30초 무료 검진, 점수와 약점 3개</title>
-<meta name="description" content="티스토리·워드프레스·독립 도메인 블로그를 30초 만에 무료 진단합니다. 18개 항목을 실측해 100점 만점 점수와 가장 약한 3개 항목, 바로 고칠 수 있는 방법을 알려드립니다.">
+<meta name="description" content="티스토리·워드프레스·독립 도메인 블로그를 30초 만에 무료 진단합니다. 20개 항목을 실측해 100점 만점 점수와 가장 약한 3개 항목, 바로 고칠 수 있는 방법을 알려드립니다.">
 <link rel="canonical" href="https://blogcheck.easymoney.kr/">
 <meta property="og:title" content="블로그 진단 — 30초 무료 검진">
-<meta property="og:description" content="18개 항목 실측 진단. 점수와 약점 3개를 바로 확인하세요.">
+<meta property="og:description" content="20개 항목 실측 진단. 점수와 약점 3개를 바로 확인하세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blogcheck.easymoney.kr/og.png">
 <meta property="og:image:width" content="1200">
@@ -127,7 +127,7 @@ footer a{color:var(--green)}
   </header>
 
   <h1>내 블로그, <em>몇 점</em>일까요?</h1>
-  <p class="lede">주소만 넣으면 18개 항목을 실측해 100점 만점 점수와 <b>가장 약한 3개</b>를 알려드립니다. 로그인 없이, 무료입니다.</p>
+  <p class="lede">주소만 넣으면 20개 항목을 실측해 100점 만점 점수와 <b>가장 약한 3개</b>를 알려드립니다. 로그인 없이, 무료입니다.</p>
 
   <div class="panel">
     <label class="field" for="url">블로그 주소</label>
@@ -163,7 +163,7 @@ footer a{color:var(--green)}
       </div>
 
       <div class="weak">
-        <h3>가장 약한 곳 3가지</h3>
+        <h3 id="weakTitle">가장 약한 곳 3가지</h3>
         <ol id="weakList"></ol>
       </div>
 
@@ -175,7 +175,7 @@ footer a{color:var(--green)}
         </div>
         <div class="over">
           <div class="box">
-            <b>18개 항목 전체 점수표</b>
+            <b>20개 항목 전체 점수표</b>
             <span>항목별 점수 · 고치는 순서 · 예상 효과까지 담은 정밀 리포트</span>
             <a id="paidLink" href="#" target="_blank" rel="noopener">정밀 리포트 보기</a>
           </div>
@@ -197,8 +197,8 @@ footer a{color:var(--green)}
   <section class="how">
     <h2>이렇게 진단해요</h2>
     <ol>
-      <li>블로그 첫 화면의 HTML을 실제로 불러와 18개 항목을 측정합니다.</li>
-      <li>기술 구조 30% · 콘텐츠 40% · 키워드 30% 가중치로 100점 만점 점수를 냅니다.</li>
+      <li>블로그 첫 화면의 HTML을 실제로 불러와 20개 항목을 측정합니다.</li>
+      <li>기술 구조 35% · 콘텐츠 38% · 키워드 27% 가중치로 100점 만점 점수를 냅니다.</li>
       <li>가장 약한 3개 항목과 바로 할 수 있는 수정 방법을 보여드립니다.</li>
     </ol>
   </section>
@@ -248,7 +248,7 @@ footer a{color:var(--green)}
     }catch(e){ return null; }
   }
 
-  var STEPS = ["페이지를 불러오는 중…","HTML 구조를 읽는 중…","18개 항목을 측정하는 중…","점수를 계산하는 중…"];
+  var STEPS = ["페이지를 불러오는 중…","HTML 구조를 읽는 중…","20개 항목을 측정하는 중…","점수를 계산하는 중…"];
   var stepTimer = null;
   function startProgress(){
     var i = 0; prog.classList.add("on"); progBar.style.width = "12%";
@@ -429,6 +429,7 @@ footer a{color:var(--green)}
     var weak = items.filter(function(i){ return !i.ok; })
       .sort(function(a,b){ return b.weight - a.weight; }).slice(0,3);
     var list = $("#weakList"); list.innerHTML = "";
+    $("#weakTitle").textContent = weak.length ? "가장 약한 곳 " + weak.length + "가지" : "약한 곳 없음";
     if(!weak.length){
       weak = [{label:"모든 항목 통과", detail:"지금 상태를 유지하세요.", weight:0}];
     }
@@ -603,7 +604,7 @@ footer a{color:var(--green)}
   "operatingSystem":"Web",
   "url":"https://blogcheck.easymoney.kr/",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
-  "description":"티스토리·워드프레스·독립 도메인 블로그를 18개 항목으로 실측 진단해 100점 만점 점수와 약점 3개를 알려주는 무료 도구."
+  "description":"티스토리·워드프레스·독립 도메인 블로그를 20개 항목으로 실측 진단해 100점 만점 점수와 약점 3개를 알려주는 무료 도구."
 }
 </script>
 </body>
