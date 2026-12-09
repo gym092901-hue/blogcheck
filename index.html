@@ -505,6 +505,8 @@ footer a{color:var(--green)}
       return;
     }
     goBtn.disabled = true; result.classList.remove("on");
+    $("#cardPreview").style.display = "none"; $("#cardImg").removeAttribute("src");
+    result.dataset.items = "[]"; result.dataset.score = ""; result.dataset.host = "";
     startProgress();
     fetchHtml(url.href, 25000).then(function(html){
       if(!html || html.length < 500) throw new Error("empty");
@@ -526,7 +528,9 @@ footer a{color:var(--green)}
       render(items, score, res.url);
       if(res.isPost){
         var host = url.hostname;
-        var path = res.url.pathname.length > 42 ? res.url.pathname.slice(0, 42) + "…" : res.url.pathname;
+        var shownPath = res.url.pathname;
+        try{ shownPath = decodeURIComponent(shownPath); }catch(e){}
+        var path = shownPath.length > 42 ? shownPath.slice(0, 42) + "…" : shownPath;
         $("#siteHost").textContent = host + " · 최근 글 " + path + " 기준";
       }
     }).catch(function(e){
