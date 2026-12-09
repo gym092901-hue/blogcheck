@@ -1,0 +1,208 @@
+{
+  "url": "https://easymoney.kr/sk%ed%95%98%ec%9d%b4%eb%8b%89%ec%8a%a4-%ec%a3%bc%ea%b0%80-%ec%a0%84%eb%a7%9d-3%eb%b6%84%ea%b8%b0-%ed%98%84%ea%b8%88/",
+  "title": "SK하이닉스 주가 전망: 2026년 10월 실적까지 매수를 기다린 이유",
+  "score": 87,
+  "grade": "양호",
+  "areas": {
+    "tech": 100,
+    "content": 100,
+    "keyword": 50
+  },
+  "items": [
+    {
+      "area": "tech",
+      "key": "https",
+      "label": "HTTPS 접속",
+      "weight": 6,
+      "ok": true,
+      "detail": "보안 연결 정상"
+    },
+    {
+      "area": "tech",
+      "key": "viewport",
+      "label": "모바일 화면 설정",
+      "weight": 3,
+      "ok": true,
+      "detail": "viewport 메타 있음"
+    },
+    {
+      "area": "tech",
+      "key": "title-len",
+      "label": "제목 길이(10~60자)",
+      "weight": 6,
+      "ok": true,
+      "detail": "39자"
+    },
+    {
+      "area": "tech",
+      "key": "desc",
+      "label": "메타 설명(50~160자)",
+      "weight": 6,
+      "ok": true,
+      "detail": "92자"
+    },
+    {
+      "area": "tech",
+      "key": "h1",
+      "label": "대표 제목(h1) 1개",
+      "weight": 4,
+      "ok": true,
+      "detail": "1개"
+    },
+    {
+      "area": "tech",
+      "key": "canonical",
+      "label": "표준 주소(canonical)",
+      "weight": 3,
+      "ok": true,
+      "detail": "설정됨"
+    },
+    {
+      "area": "tech",
+      "key": "og",
+      "label": "공유 미리보기(OG)",
+      "weight": 3,
+      "ok": true,
+      "detail": "있음"
+    },
+    {
+      "area": "tech",
+      "key": "indexable",
+      "label": "검색 색인 허용",
+      "weight": 4,
+      "ok": true,
+      "detail": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+    },
+    {
+      "area": "tech",
+      "key": "lang",
+      "label": "언어 설정(lang)",
+      "weight": 2,
+      "ok": true,
+      "detail": "ko-KR"
+    },
+    {
+      "area": "content",
+      "key": "body",
+      "label": "본문 분량(2,000자 이상)",
+      "weight": 10,
+      "ok": true,
+      "detail": "3,356자"
+    },
+    {
+      "area": "content",
+      "key": "headings",
+      "label": "소제목 구조(3개 이상)",
+      "weight": 7,
+      "ok": true,
+      "detail": "12개"
+    },
+    {
+      "area": "content",
+      "key": "images",
+      "label": "이미지 3장 이상",
+      "weight": 5,
+      "ok": true,
+      "detail": "9장"
+    },
+    {
+      "area": "content",
+      "key": "alt",
+      "label": "이미지 설명(alt) 채움",
+      "weight": 8,
+      "ok": true,
+      "detail": "89% 채움"
+    },
+    {
+      "area": "content",
+      "key": "internal",
+      "label": "내부 링크 5개 이상",
+      "weight": 6,
+      "ok": true,
+      "detail": "51개"
+    },
+    {
+      "area": "content",
+      "key": "updated",
+      "label": "최근 업데이트 표시",
+      "weight": 4,
+      "ok": true,
+      "detail": "있음"
+    },
+    {
+      "area": "keyword",
+      "key": "match",
+      "label": "제목·설명과 본문 핵심어 일치",
+      "weight": 9,
+      "ok": true,
+      "detail": "현금, 출하와, SK하이닉스"
+    },
+    {
+      "area": "keyword",
+      "key": "desc-kw",
+      "label": "설명에 핵심어 포함",
+      "weight": 5,
+      "ok": true,
+      "detail": "포함"
+    },
+    {
+      "area": "keyword",
+      "key": "density",
+      "label": "핵심어 반복 적정(0.5~3%)",
+      "weight": 6,
+      "ok": false,
+      "detail": "0.4%"
+    },
+    {
+      "area": "keyword",
+      "key": "title-kw",
+      "label": "제목 앞부분에 핵심어",
+      "weight": 5,
+      "ok": false,
+      "detail": "—"
+    },
+    {
+      "area": "keyword",
+      "key": "alt-kw",
+      "label": "이미지 설명에 핵심어",
+      "weight": 3,
+      "ok": false,
+      "detail": "없음"
+    }
+  ],
+  "weak": [
+    {
+      "area": "keyword",
+      "key": "density",
+      "label": "핵심어 반복 적정(0.5~3%)",
+      "weight": 6,
+      "ok": false,
+      "detail": "0.4%"
+    },
+    {
+      "area": "keyword",
+      "key": "title-kw",
+      "label": "제목 앞부분에 핵심어",
+      "weight": 5,
+      "ok": false,
+      "detail": "—"
+    },
+    {
+      "area": "keyword",
+      "key": "alt-kw",
+      "label": "이미지 설명에 핵심어",
+      "weight": 3,
+      "ok": false,
+      "detail": "없음"
+    }
+  ],
+  "metrics": {
+    "body_len": 3356,
+    "images": 9,
+    "alt_rate": 89,
+    "internal_links": 51,
+    "headings": 12,
+    "h1": 1
+  },
+  "source": "최근 글"
+}
