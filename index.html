@@ -288,16 +288,18 @@ footer a{color:var(--green)}
     var desc = (doc.querySelector('meta[name="description"]')||{}).content || "";
     desc = (desc||"").trim();
     var h1s = doc.querySelectorAll("h1");
-    var h2s = doc.querySelectorAll("h2, h3");
-    var imgs = Array.prototype.slice.call(doc.querySelectorAll("img"));
-    var links = Array.prototype.slice.call(doc.querySelectorAll("a[href]"));
+    // 본문 영역만 측정한다(사이드바·광고·목록 썸네일 제외)
+    var contentRoot = doc.querySelector("article, .tt_article_useless_p_margin, .entry-content, .post-content, #article-view, .article-view, .post_body, main") || doc.body;
+    var h2s = contentRoot.querySelectorAll("h2, h3");
+    var imgs = Array.prototype.slice.call(contentRoot.querySelectorAll("img"));
+    var links = Array.prototype.slice.call(contentRoot.querySelectorAll("a[href]"));
     var canonical = doc.querySelector('link[rel="canonical"]');
     var ogTitle = doc.querySelector('meta[property="og:title"]');
     var ogImage = doc.querySelector('meta[property="og:image"]');
     var robotsMeta = doc.querySelector('meta[name="robots"]');
     var viewport = doc.querySelector('meta[name="viewport"]');
     var lang = doc.documentElement.getAttribute("lang");
-    var bodyClone = doc.body ? doc.body.cloneNode(true) : null;
+    var bodyClone = contentRoot ? contentRoot.cloneNode(true) : null;
     if(bodyClone){
       bodyClone.querySelectorAll("script,style,noscript,header,footer,nav,aside,form").forEach(function(n){ n.remove(); });
     }
@@ -308,7 +310,7 @@ footer a{color:var(--green)}
     add("tech","https","HTTPS 접속",6, url.protocol === "https:", url.protocol === "https:" ? "보안 연결 정상" : "http 주소입니다");
     add("tech","viewport","모바일 화면 설정",3, !!viewport, viewport ? "viewport 메타 있음" : "viewport 메타 없음");
     add("tech","title-len","제목 길이(10~60자)",6, title.length >= 10 && title.length <= 60, title.length + "자");
-    add("tech","desc","메타 설명(50~160자)",6, desc.length >= 50 && desc.length <= 160, desc ? desc.length + "자" : "없음");
+    add("tech","desc","메타 설명(50~160자)",6, desc.length >= 50 && desc.length <= 160, !desc ? "없음" : (desc.length <= 160 ? desc.length + "자" : desc.length + "자(검색결과엔 앞 160자만 노출)"));
     add("tech","h1","대표 제목(h1) 1개",4, h1s.length === 1, h1s.length + "개");
     add("tech","canonical","표준 주소(canonical)",3, !!canonical, canonical ? "설정됨" : "없음");
     add("tech","og","공유 미리보기(OG)",3, !!(ogTitle && ogImage), (ogTitle && ogImage) ? "제목·이미지 있음" : "일부 없음");
@@ -349,21 +351,25 @@ footer a{color:var(--green)}
       return w;
     }
     var topStem = top.map(stem);
+    // 대표 키워드는 제목의 첫 의미 단어(없으면 본문 최빈어)
+    var titleTokens = title.split(/[\s:|·,\-–—()\[\]]+/).filter(function(w){ return w.length >= 2 && !STOP[w] && !/[0-9]/.test(w); });
+    var primary = titleTokens[0] || top[0] || "";
+    var primaryStem = stem(primary);
     var titleDesc = title + " " + desc;
     var matched = top.filter(function(w, i){ return titleDesc.indexOf(topStem[i]) >= 0; });
     add("keyword","match","제목·설명과 본문 핵심어 일치",9, matched.length >= 1,
         matched.length ? matched.slice(0,3).join(", ") : "불일치");
     var hasDescKw = desc && top.some(function(w, i){ return desc.indexOf(topStem[i]) >= 0; });
     add("keyword","desc-kw","설명에 핵심어 포함",5, !!hasDescKw, hasDescKw ? "포함" : "없음");
-    var density = bodyLen ? (freq[top[0]]||0) * (top[0]||"").length / bodyLen : 0;
+    var density = (bodyLen && primary) ? (freq[primary]||0) * primary.length / bodyLen : 0;
     add("keyword","density","핵심어 반복 적정(0.5~3%)",6, density >= 0.005 && density <= 0.03,
-        (Math.floor(density*1000)/10).toFixed(1) + "%");
-    var titleHit = title && top.slice(0,3).filter(function(w, i){ return title.indexOf(topStem[i]) >= 0; })[0];
-    add("keyword","title-kw","제목 앞부분에 핵심어",5, !!titleHit,
-        titleHit ? "「" + titleHit + "」" : "—");
+        "「" + primary + "」 " + (Math.floor(density*1000)/10).toFixed(1) + "%");
+    var titlePos = title.indexOf(primaryStem);
+    add("keyword","title-kw","제목 앞부분에 핵심어",5, titlePos >= 0 && titlePos <= 12,
+        titlePos >= 0 ? "「" + primary + "」 " + (titlePos + 1) + "번째 글자부터" : "—");
     add("keyword","alt-kw","이미지 설명에 핵심어",3,
-        imgs.some(function(i){ var alt = i.getAttribute("alt")||""; return top.slice(0,3).some(function(w, k){ return alt.indexOf(topStem[k]) >= 0; }); }),
-        "이미지 설명 활용");
+        imgs.some(function(i){ var alt = i.getAttribute("alt")||""; return alt.indexOf(primaryStem) >= 0; }),
+        "「" + primary + "」 기준");
 
     return items;
   }
