@@ -335,7 +335,8 @@ footer a{color:var(--green)}
     var freq = {};
     words.forEach(function(w){
       if(w.length < 2 || STOP[w]) return;
-      if(/^[0-9\u3131-\u318E]+$/.test(w)) return;
+      if(/[0-9]/.test(w)) return;
+      if(/^[\u3131-\u318E]+$/.test(w)) return;
       freq[w] = (freq[w]||0)+1;
     });
     var top = Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,12);
