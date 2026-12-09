@@ -288,8 +288,14 @@ footer a{color:var(--green)}
     var desc = (doc.querySelector('meta[name="description"]')||{}).content || "";
     desc = (desc||"").trim();
     var h1s = doc.querySelectorAll("h1");
-    // 본문 영역만 측정한다(사이드바·광고·목록 썸네일 제외)
-    var contentRoot = doc.querySelector("article, .tt_article_useless_p_margin, .entry-content, .post-content, #article-view, .article-view, .post_body, main") || doc.body;
+    // 본문 영역만 측정한다(사이드바·광고·목록 썸네일 제외): 구체적인 컨테이너부터 찾는다
+    var CONTENT_SELECTORS = [".tt_article_useless_p_margin", ".entry-content", ".post-content", "#article-view", ".article-view", ".post_body", "article", "main"];
+    var contentRoot = null;
+    for(var ci = 0; ci < CONTENT_SELECTORS.length; ci++){
+      var cand = doc.querySelector(CONTENT_SELECTORS[ci]);
+      if(cand){ contentRoot = cand; break; }
+    }
+    if(!contentRoot) contentRoot = doc.body;
     var h2s = contentRoot.querySelectorAll("h2, h3");
     var imgs = Array.prototype.slice.call(contentRoot.querySelectorAll("img"));
     var links = Array.prototype.slice.call(contentRoot.querySelectorAll("a[href]"));
