@@ -1,0 +1,825 @@
+{
+  "when": "2026-12-28 08:58:49 KST",
+  "python": "3.12.16",
+  "summary": {
+    "passed": 25,
+    "total": 25,
+    "all_pass": true
+  },
+  "timings_ms": {
+    "initialize_ms": 1,
+    "tools_list_ms": 1,
+    "check_blog_seo_easymoney_ms": 770,
+    "check_blog_seo_tistory_home_ms": 2420,
+    "audit_post_meta_easymoney_ms": 762,
+    "check_schema_and_links_tistory_ms": 1267
+  },
+  "checks": [
+    {
+      "name": "GET /health → 200 + 툴 3개",
+      "pass": true,
+      "detail": "status=200 tools=['check_blog_seo', 'audit_post_meta', 'check_schema_and_links']"
+    },
+    {
+      "name": "initialize → protocolVersion·serverInfo·tools capability",
+      "pass": true,
+      "detail": "status=200 protocol=2025-06-18 server=blogcheck-seo (1ms)"
+    },
+    {
+      "name": "Content-Type application/json (SSE 아님)",
+      "pass": true,
+      "detail": "application/json; charset=utf-8"
+    },
+    {
+      "name": "initialize(2025-03-26) → 같은 버전으로 응답",
+      "pass": true,
+      "detail": "2025-03-26"
+    },
+    {
+      "name": "notifications/initialized → 202 + 빈 본문",
+      "pass": true,
+      "detail": "status=202 body=b''"
+    },
+    {
+      "name": "tools/list → 3툴(이름·inputSchema.url·readOnlyHint)",
+      "pass": true,
+      "detail": "tools=['check_blog_seo', 'audit_post_meta', 'check_schema_and_links'] (1ms)"
+    },
+    {
+      "name": "ping → {}",
+      "pass": true,
+      "detail": "{'jsonrpc': '2.0', 'id': 4, 'result': {}}"
+    },
+    {
+      "name": "check_blog_seo(easymoney.kr 글) → 점수·등급·수정3·홍보1줄",
+      "pass": true,
+      "detail": "score=100 grade=양호 areas={'tech': 100, 'content': 100, 'keyword': 100} (770ms)"
+    },
+    {
+      "name": "check_blog_seo(티스토리 홈) → 최근 글 자동 선택",
+      "pass": true,
+      "detail": "audited=https://2conomic-freedom.tistory.com/entry/%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C%E score=85 (2420ms)"
+    },
+    {
+      "name": "audit_post_meta(easymoney.kr 글) → 제목38·설명155·OG·canonical·계층·alt",
+      "pass": true,
+      "detail": "title_len=50 desc_len=151 h2=15 alt_missing=0 (762ms)"
+    },
+    {
+      "name": "check_schema_and_links(티스토리 글) → JSON-LD/FAQ/표/링크",
+      "pass": true,
+      "detail": "jsonld=['BlogPosting'] faq=False tables={'count': 3, 'rows': 16} links=4/6 (1267ms)"
+    },
+    {
+      "name": "알 수 없는 툴 → JSON-RPC -32602",
+      "pass": true,
+      "detail": "{'code': -32602, 'message': 'Unknown tool: no_such_tool. 사용 가능: check_blog_seo, audit_post_meta, check_schema_and_links'}"
+    },
+    {
+      "name": "url 누락 → JSON-RPC -32602",
+      "pass": true,
+      "detail": "{'code': -32602, 'message': \"Invalid params: 'url' (string) is required\"}"
+    },
+    {
+      "name": "깨진 JSON → 400 + -32700",
+      "pass": true,
+      "detail": "status=400 {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': 'Parse error: JSON 이 아닙니다.'}}"
+    },
+    {
+      "name": "알 수 없는 메서드 → -32601",
+      "pass": true,
+      "detail": "{'code': -32601, 'message': 'Method not found: nope/method'}"
+    },
+    {
+      "name": "배치 요청 → 배열 응답 2개",
+      "pass": true,
+      "detail": "len=2"
+    },
+    {
+      "name": "알림만 있는 배치 → 202 빈 본문",
+      "pass": true,
+      "detail": "status=202"
+    },
+    {
+      "name": "GET /mcp → 405 (SSE 미지원 명시)",
+      "pass": true,
+      "detail": "status=405"
+    },
+    {
+      "name": "DELETE /mcp → 405 (무상태)",
+      "pass": true,
+      "detail": "status=405"
+    },
+    {
+      "name": "OPTIONS(Claude.ai Origin) → 204 + CORS 허용",
+      "pass": true,
+      "detail": "status=204 acao=https://claude.ai"
+    },
+    {
+      "name": "허용되지 않은 Origin → 403",
+      "pass": true,
+      "detail": "status=403"
+    },
+    {
+      "name": "지원하지 않는 MCP-Protocol-Version → 400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "본문 16KB 초과 → 413",
+      "pass": true,
+      "detail": "status=413"
+    },
+    {
+      "name": "SSRF·잘못된 주소 13종 모두 도구 오류(isError)로 차단",
+      "pass": true,
+      "detail": "진단하지 못했습니다: 표준 포트(80·443)가 아닌 주소는 점검할 수 없습니다. (code: blocked_url)"
+    },
+    {
+      "name": "레이트리밋(분당 2회) → 3번째 호출 429 + -32000",
+      "pass": true,
+      "detail": "[(200, None), (200, None), (429, -32000)]"
+    }
+  ],
+  "samples": {
+    "check_blog_seo_easymoney": {
+      "structured": {
+        "requested_url": "https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/",
+        "audited_url": "https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/",
+        "resolved_from_homepage": false,
+        "score": 100,
+        "grade": "양호",
+        "verdict": "이미 기본기가 갖춰져 있어요",
+        "areas": {
+          "tech": 100,
+          "content": 100,
+          "keyword": 100
+        },
+        "passed": 20,
+        "failed": 0,
+        "max_weight": 105,
+        "got_weight": 105,
+        "top_fixes": [],
+        "items": [
+          {
+            "area": "tech",
+            "key": "https",
+            "label": "HTTPS 접속",
+            "weight": 6,
+            "ok": true,
+            "detail": "보안 연결 정상"
+          },
+          {
+            "area": "tech",
+            "key": "viewport",
+            "label": "모바일 화면 설정",
+            "weight": 3,
+            "ok": true,
+            "detail": "viewport 메타 있음"
+          },
+          {
+            "area": "tech",
+            "key": "title-len",
+            "label": "제목 길이(10~60자)",
+            "weight": 6,
+            "ok": true,
+            "detail": "50자"
+          },
+          {
+            "area": "tech",
+            "key": "desc",
+            "label": "메타 설명(50~160자)",
+            "weight": 6,
+            "ok": true,
+            "detail": "151자"
+          },
+          {
+            "area": "tech",
+            "key": "h1",
+            "label": "대표 제목(h1) 1개",
+            "weight": 4,
+            "ok": true,
+            "detail": "1개"
+          },
+          {
+            "area": "tech",
+            "key": "canonical",
+            "label": "표준 주소(canonical)",
+            "weight": 3,
+            "ok": true,
+            "detail": "설정됨"
+          },
+          {
+            "area": "tech",
+            "key": "og",
+            "label": "공유 미리보기(OG)",
+            "weight": 3,
+            "ok": true,
+            "detail": "제목·이미지 있음"
+          },
+          {
+            "area": "tech",
+            "key": "indexable",
+            "label": "검색 색인 허용",
+            "weight": 4,
+            "ok": true,
+            "detail": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+          },
+          {
+            "area": "tech",
+            "key": "lang",
+            "label": "언어 설정(lang)",
+            "weight": 2,
+            "ok": true,
+            "detail": "ko-KR"
+          },
+          {
+            "area": "content",
+            "key": "body",
+            "label": "본문 분량(2,000자 이상)",
+            "weight": 10,
+            "ok": true,
+            "detail": "4,830자"
+          },
+          {
+            "area": "content",
+            "key": "headings",
+            "label": "소제목 구조(3개 이상)",
+            "weight": 7,
+            "ok": true,
+            "detail": "18개"
+          },
+          {
+            "area": "content",
+            "key": "images",
+            "label": "이미지 3장 이상",
+            "weight": 5,
+            "ok": true,
+            "detail": "4장"
+          },
+          {
+            "area": "content",
+            "key": "alt",
+            "label": "이미지 설명(alt) 채움",
+            "weight": 8,
+            "ok": true,
+            "detail": "100% 채움"
+          },
+          {
+            "area": "content",
+            "key": "internal",
+            "label": "내부 링크 5개 이상",
+            "weight": 6,
+            "ok": true,
+            "detail": "33개"
+          },
+          {
+            "area": "content",
+            "key": "updated",
+            "label": "최근 업데이트 표시",
+            "weight": 4,
+            "ok": true,
+            "detail": "날짜 표시 있음"
+          },
+          {
+            "area": "keyword",
+            "key": "match",
+            "label": "제목·설명과 본문 핵심어 일치",
+            "weight": 9,
+            "ok": true,
+            "detail": "원을, IRP, 총급여"
+          },
+          {
+            "area": "keyword",
+            "key": "desc-kw",
+            "label": "설명에 핵심어 포함",
+            "weight": 5,
+            "ok": true,
+            "detail": "포함"
+          },
+          {
+            "area": "keyword",
+            "key": "density",
+            "label": "핵심어 반복 적정(0.5~3%)",
+            "weight": 6,
+            "ok": true,
+            "detail": "「연금저축」 0.6%"
+          },
+          {
+            "area": "keyword",
+            "key": "title-kw",
+            "label": "제목 앞부분에 핵심어",
+            "weight": 5,
+            "ok": true,
+            "detail": "「연금저축」 1번째 글자부터"
+          },
+          {
+            "area": "keyword",
+            "key": "alt-kw",
+            "label": "이미지 설명에 핵심어",
+            "weight": 3,
+            "ok": true,
+            "detail": "「연금저축」 기준"
+          }
+        ],
+        "metrics": {
+          "title": "연금저축 IRP 12월 31일 마감, 900만 원 넣으면 세금 얼마 돌려받나? - 이지머니",
+          "title_len": 50,
+          "desc_len": 151,
+          "body_len": 4830,
+          "h1": 1,
+          "h2_h3": 18,
+          "images": 4,
+          "alt_rate": 100,
+          "internal_links": 33,
+          "primary_keyword": "연금저축",
+          "keyword_density_pct": 0.66
+        },
+        "promo": {
+          "web_report": "https://blogcheck.easymoney.kr/",
+          "paid_report": "https://kmong.com/gig/903318",
+          "paid_price_krw": 9000,
+          "note": "무료 웹 진단과 같은 20개 항목 엔진입니다. 더 깊은 정밀 리포트는 크몽 #903318(9,000원)."
+        },
+        "source": {
+          "status": 200,
+          "wire_bytes": 44873,
+          "truncated": false,
+          "source": "direct",
+          "fetch_ms": 755
+        }
+      },
+      "text": "[blogcheck 무료 SEO 진단] 100/100점 · 양호 — 이미 기본기가 갖춰져 있어요\n대상: https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/\n영역: 기술 100% · 콘텐츠 100% · 키워드 100% · 통과 20/20 (가중치 105/105)\n\n가장 시급한 수정: 없음 (20개 항목 모두 통과)\n\n항목별 요약\n· 기술 100%: ✓ HTTPS 접속(+6) / ✓ 모바일 화면 설정(+3) / ✓ 제목 길이(10~60자)(+6) / ✓ 메타 설명(50~160자)(+6) / ✓ 대표 제목(h1) 1개(+4) / ✓ 표준 주소(canonical)(+3) / ✓ 공유 미리보기(OG)(+3) / ✓ 검색 색인 허용(+4) / ✓ 언어 설정(lang)(+2)\n· 콘텐츠 100%: ✓ 본문 분량(2,000자 이상)(+10) / ✓ 소제목 구조(3개 이상)(+7) / ✓ 이미지 3장 이상(+5) / ✓ 이미지 설명(alt) 채움(+8) / ✓ 내부 링크 5개 이상(+6) / ✓ 최근 업데이트 표시(+4)\n· 키워드 100%: ✓ 제목·설명과 본문 핵심어 일치(+9) / ✓ 설명에 핵심어 포함(+5) / ✓ 핵심어 반복 적정(0.5~3%)(+6) / ✓ 제목 앞부분에 핵심어(+5) / ✓ 이미지 설명에 핵심어(+3)\n\n이 진단은 blogcheck.easymoney.kr 무료 진단기(20개 항목 실측)로 만들었습니다 — 웹 리포트: https://blogcheck.easymoney.kr/ · 정밀 진단(9,000원): https://kmong.com/gig/903318",
+      "elapsed_ms": 770
+    },
+    "check_blog_seo_tistory_home": {
+      "structured": {
+        "requested_url": "https://2conomic-freedom.tistory.com/",
+        "audited_url": "https://2conomic-freedom.tistory.com/entry/%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C%EC%B0%A8-%EA%B0%9C%EB%B3%84%EC%86%8C%EB%B9%84%EC%84%B8-%EA%B0%90%EB%A9%B4-31%EC%9D%BC-%EC%A2%85%EB%A3%8C",
+        "resolved_from_homepage": true,
+        "score": 85,
+        "grade": "양호",
+        "verdict": "이미 기본기가 갖춰져 있어요",
+        "areas": {
+          "tech": 73,
+          "content": 85,
+          "keyword": 100
+        },
+        "passed": 17,
+        "failed": 3,
+        "max_weight": 105,
+        "got_weight": 89,
+        "top_fixes": [
+          {
+            "key": "desc",
+            "label": "메타 설명(50~160자)",
+            "weight": 6,
+            "detail": "400자(검색결과엔 앞 160자만 노출)",
+            "fix": "검색 결과에 보일 50~160자 설명을 직접 써 넣으세요."
+          },
+          {
+            "key": "internal",
+            "label": "내부 링크 5개 이상",
+            "weight": 6,
+            "detail": "4개",
+            "fix": "관련 글을 5개 이상 내부 링크로 연결하세요."
+          },
+          {
+            "key": "h1",
+            "label": "대표 제목(h1) 1개",
+            "weight": 4,
+            "detail": "2개",
+            "fix": "글의 대표 제목(h1)을 한 개만 두세요."
+          }
+        ],
+        "items": [
+          {
+            "area": "tech",
+            "key": "https",
+            "label": "HTTPS 접속",
+            "weight": 6,
+            "ok": true,
+            "detail": "보안 연결 정상"
+          },
+          {
+            "area": "tech",
+            "key": "viewport",
+            "label": "모바일 화면 설정",
+            "weight": 3,
+            "ok": true,
+            "detail": "viewport 메타 있음"
+          },
+          {
+            "area": "tech",
+            "key": "title-len",
+            "label": "제목 길이(10~60자)",
+            "weight": 6,
+            "ok": true,
+            "detail": "39자"
+          },
+          {
+            "area": "tech",
+            "key": "desc",
+            "label": "메타 설명(50~160자)",
+            "weight": 6,
+            "ok": false,
+            "detail": "400자(검색결과엔 앞 160자만 노출)"
+          },
+          {
+            "area": "tech",
+            "key": "h1",
+            "label": "대표 제목(h1) 1개",
+            "weight": 4,
+            "ok": false,
+            "detail": "2개"
+          },
+          {
+            "area": "tech",
+            "key": "canonical",
+            "label": "표준 주소(canonical)",
+            "weight": 3,
+            "ok": true,
+            "detail": "설정됨"
+          },
+          {
+            "area": "tech",
+            "key": "og",
+            "label": "공유 미리보기(OG)",
+            "weight": 3,
+            "ok": true,
+            "detail": "제목·이미지 있음"
+          },
+          {
+            "area": "tech",
+            "key": "indexable",
+            "label": "검색 색인 허용",
+            "weight": 4,
+            "ok": true,
+            "detail": "지정 없음"
+          },
+          {
+            "area": "tech",
+            "key": "lang",
+            "label": "언어 설정(lang)",
+            "weight": 2,
+            "ok": true,
+            "detail": "ko"
+          },
+          {
+            "area": "content",
+            "key": "body",
+            "label": "본문 분량(2,000자 이상)",
+            "weight": 10,
+            "ok": true,
+            "detail": "6,307자"
+          },
+          {
+            "area": "content",
+            "key": "headings",
+            "label": "소제목 구조(3개 이상)",
+            "weight": 7,
+            "ok": true,
+            "detail": "6개"
+          },
+          {
+            "area": "content",
+            "key": "images",
+            "label": "이미지 3장 이상",
+            "weight": 5,
+            "ok": true,
+            "detail": "6장"
+          },
+          {
+            "area": "content",
+            "key": "alt",
+            "label": "이미지 설명(alt) 채움",
+            "weight": 8,
+            "ok": true,
+            "detail": "100% 채움"
+          },
+          {
+            "area": "content",
+            "key": "internal",
+            "label": "내부 링크 5개 이상",
+            "weight": 6,
+            "ok": false,
+            "detail": "4개"
+          },
+          {
+            "area": "content",
+            "key": "updated",
+            "label": "최근 업데이트 표시",
+            "weight": 4,
+            "ok": true,
+            "detail": "날짜 표시 있음"
+          },
+          {
+            "area": "keyword",
+            "key": "match",
+            "label": "제목·설명과 본문 핵심어 일치",
+            "weight": 9,
+            "ok": true,
+            "detail": "감면, 전기차, 최대"
+          },
+          {
+            "area": "keyword",
+            "key": "desc-kw",
+            "label": "설명에 핵심어 포함",
+            "weight": 5,
+            "ok": true,
+            "detail": "포함"
+          },
+          {
+            "area": "keyword",
+            "key": "density",
+            "label": "핵심어 반복 적정(0.5~3%)",
+            "weight": 6,
+            "ok": true,
+            "detail": "「하이브리드차」 0.8%"
+          },
+          {
+            "area": "keyword",
+            "key": "title-kw",
+            "label": "제목 앞부분에 핵심어",
+            "weight": 5,
+            "ok": true,
+            "detail": "「하이브리드차」 1번째 글자부터"
+          },
+          {
+            "area": "keyword",
+            "key": "alt-kw",
+            "label": "이미지 설명에 핵심어",
+            "weight": 3,
+            "ok": true,
+            "detail": "「하이브리드차」 기준"
+          }
+        ],
+        "metrics": {
+          "title": "하이브리드차 개별소비세 감면 31일 종료…1월 반출이면 100만 원 더",
+          "title_len": 39,
+          "desc_len": 400,
+          "body_len": 6307,
+          "h1": 2,
+          "h2_h3": 6,
+          "images": 6,
+          "alt_rate": 100,
+          "internal_links": 4,
+          "primary_keyword": "하이브리드차",
+          "keyword_density_pct": 0.86
+        },
+        "promo": {
+          "web_report": "https://blogcheck.easymoney.kr/",
+          "paid_report": "https://kmong.com/gig/903318",
+          "paid_price_krw": 9000,
+          "note": "무료 웹 진단과 같은 20개 항목 엔진입니다. 더 깊은 정밀 리포트는 크몽 #903318(9,000원)."
+        },
+        "source": {
+          "status": 200,
+          "wire_bytes": 73812,
+          "truncated": false,
+          "source": "direct",
+          "fetch_ms": 1280
+        }
+      },
+      "text": "[blogcheck 무료 SEO 진단] 85/100점 · 양호 — 이미 기본기가 갖춰져 있어요\n대상: https://2conomic-freedom.tistory.com/entry/%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C%EC%B0%A8-%EA%B0%9C%EB%B3%84%EC%86%8C%EB%B9%84%EC%84%B8-%EA%B0%90%EB%A9%B4-31%EC%9D%BC-%EC%A2%85%EB%A3%8C (요청 주소 https://2conomic-freedom.tistory.com/ 는 목록/홈이라 최근 글로 이동해 진단)\n영역: 기술 73% · 콘텐츠 85% · 키워드 100% · 통과 17/20 (가중치 89/105)\n\n가장 시급한 수정 3가지\n1) 메타 설명(50~160자) (+6점, 현재: 400자(검색결과엔 앞 160자만 노출)) → 검색 결과에 보일 50~160자 설명을 직접 써 넣으세요.\n2) 내부 링크 5개 이상 (+6점, 현재: 4개) → 관련 글을 5개 이상 내부 링크로 연결하세요.\n3) 대표 제목(h1) 1개 (+4점, 현재: 2개) → 글의 대표 제목(h1)을 한 개만 두세요.\n\n항목별 요약\n· 기술 73%: ✓ HTTPS 접속(+6) / ✓ 모바일 화면 설정(+3) / ✓ 제목 길이(10~60자)(+6) / ✗ 메타 설명(50~160자)(+6) — 400자(검색결과엔 앞 160자만 노출) / ✗ 대표 제목(h1) 1개(+4) — 2개 / ✓ 표준 주소(canonical)(+3) / ✓ 공유 미리보기(OG)(+3) / ✓ 검색 색인 허용(+4) / ✓ 언어 설정(lang)(+2)\n· 콘텐츠 85%: ✓ 본문 분량(2,000자 이상)(+10) / ✓ 소제목 구조(3개 이상)(+7) / ✓ 이미지 3장 이상(+5) / ✓ 이미지 설명(alt) 채움(+8) / ✗ 내부 링크 5개 이상(+6) — 4개 / ✓ 최근 업데이트 표시(+4)\n· 키워드 100%: ✓ 제목·설명과 본문 핵심어 일치(+9) / ✓ 설명에 핵심어 포함(+5) / ✓ 핵심어 반복 적정(0.5~3%)(+6) / ✓ 제목 앞부분에 핵심어(+5) / ✓ 이미지 설명에 핵심어(+3)\n\n이 진단은 blogcheck.easymoney.kr 무료 진단기(20개 항목 실측)로 만들었습니다 — 웹 리포트: https://blogcheck.easymoney.kr/ · 정밀 진단(9,000원): https://kmong.com/gig/903318",
+      "elapsed_ms": 2420
+    },
+    "audit_post_meta_easymoney": {
+      "structured": {
+        "requested_url": "https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/",
+        "audited_url": "https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/",
+        "resolved_from_homepage": false,
+        "title": {
+          "text": "연금저축 IRP 12월 31일 마감, 900만 원 넣으면 세금 얼마 돌려받나? - 이지머니",
+          "length": 50,
+          "recommended_max": 38,
+          "site_range": [
+            10,
+            60
+          ],
+          "recommended_ok": false,
+          "site_ok": true,
+          "status": "warn"
+        },
+        "description": {
+          "text": "2026년 귀속 연금저축·IRP 세액공제는 12월 31일 입금분까지 인정된다. 900만 원을 채우면 총급여 5,500만 원 이하 148만 5,000원, 초과 118만 8,000원을 돌려받는다. IRP는 31일 오후 3~4시대에 입금이 끝나는 곳이 있어 미리 넣어야 한다.",
+          "length": 151,
+          "recommended_max": 155,
+          "site_range": [
+            50,
+            160
+          ],
+          "recommended_ok": true,
+          "site_ok": true,
+          "status": "ok"
+        },
+        "canonical": {
+          "present": true,
+          "href": "https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/",
+          "matches_url": true
+        },
+        "og": {
+          "og:title": "연금저축 IRP 12월 31일 마감, 900만 원 넣으면 세금 얼마 돌려받나? - 이지머니",
+          "og:description": "2026년 귀속 연금저축·IRP 세액공제는 12월 31일 입금분까지 인정된다. 900만 원을 채우면 총급여 5,500만 원 이하 148만 5,000원, 초과 118만 8,000원을 돌려받는다. IRP는 31일 오후 3~4시대에 입금이 끝나는 곳이 있어 미리 넣어야 한다.",
+          "og:image": "https://easymoney.kr/wp-content/uploads/2026/12/out-new-featured.jpg",
+          "og:url": "https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/",
+          "og:type": "article",
+          "twitter:card": "summary_large_image"
+        },
+        "headings": {
+          "h1_count": 1,
+          "h1": [
+            "연금저축 IRP 12월 31일 마감, 900만 원 넣으면 세금 얼마 돌려받나?"
+          ],
+          "h2_count": 15,
+          "h3_count": 3,
+          "outline": [
+            {
+              "level": 2,
+              "text": "한 줄 요약"
+            },
+            {
+              "level": 2,
+              "text": "연금저축·IRP 세액공제, 900만 원 넣으면 얼마 돌려받나?"
+            },
+            {
+              "level": 2,
+              "text": "연금저축 600만 원과 IRP 300만 원, 어디부터 넣나?"
+            },
+            {
+              "level": 2,
+              "text": "12월 31일 몇 시까지 넣어야 하나?"
+            },
+            {
+              "level": 2,
+              "text": "ISA 만기자금을 옮기면 1,200만 원까지 공제되나?"
+            },
+            {
+              "level": 2,
+              "text": "중도에 빼면 공제보다 손해가 큰가?"
+            },
+            {
+              "level": 2,
+              "text": "내 조건별로 지금 할 일은?"
+            },
+            {
+              "level": 2,
+              "text": "위험과 반대 논거, 판단을 바꾸는 조건"
+            },
+            {
+              "level": 2,
+              "text": "자료와 기준일"
+            },
+            {
+              "level": 2,
+              "text": "함께 보면 좋은 해설"
+            },
+            {
+              "level": 2,
+              "text": "자주 묻는 질문"
+            },
+            {
+              "level": 2,
+              "text": "신청 버튼 누르기 전에 확인할 세 가지"
+            },
+            {
+              "level": 2,
+              "text": "이어서 읽을 해설"
+            },
+            {
+              "level": 3,
+              "text": "2027년 1월 달라지는 것, 국민연금 10%·최저임금 1만700원"
+            },
+            {
+              "level": 3,
+              "text": "중도상환수수료 면제 12월 31일 종료, 지금 갚으면 얼마 아끼나?"
+            },
+            {
+              "level": 3,
+              "text": "연말정산 세액공제 12월 31일 마감, 총급여 5,500만원이 갈린다"
+            },
+            {
+              "level": 2,
+              "text": "놓친 해설, 요약해서 받아보세요"
+            },
+            {
+              "level": 2,
+              "text": "이지머니 편집부"
+            }
+          ],
+          "hierarchy_ok": true,
+          "skipped": []
+        },
+        "images": {
+          "total": 4,
+          "with_alt": 4,
+          "missing_alt": 0,
+          "alt_rate_pct": 100,
+          "missing_samples": [],
+          "total_page_images": 7
+        },
+        "issues": [
+          {
+            "severity": "medium",
+            "key": "title-len",
+            "message": "제목이 50자 — 사이트 기준(≤60자)은 통과지만 권장 38자를 넘어 검색결과에서 잘릴 수 있습니다."
+          }
+        ],
+        "promo": {
+          "web_report": "https://blogcheck.easymoney.kr/",
+          "paid_report": "https://kmong.com/gig/903318",
+          "paid_price_krw": 9000,
+          "note": "무료 웹 진단과 같은 20개 항목 엔진입니다. 더 깊은 정밀 리포트는 크몽 #903318(9,000원)."
+        },
+        "source": {
+          "status": 200,
+          "wire_bytes": 44873,
+          "truncated": false,
+          "source": "direct",
+          "fetch_ms": 749
+        }
+      },
+      "text": "[포스트 메타·구조 점검] https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/\n제목 50자 — 권장 ≤38자 ✗ / 사이트 기준 10~60자 ✓: \"연금저축 IRP 12월 31일 마감, 900만 원 넣으면 세금 얼마 돌려받나? - 이지머니\"\n메타 설명 151자 — 권장 ≤155자 ✓ / 기준 50~160자 ✓: \"2026년 귀속 연금저축·IRP 세액공제는 12월 31일 입금분까지 인정된다. 900만 원을 채우면 총급여 5,500만 원 이하 148만 5,000원, 초과 118만 8,000원을 돌려받는다. IRP는 31일 오후 3~4시대에 입금이 끝나는 곳이 있어…\"\n캐노니컬(canonical): ✓ https://easymoney.kr/pension-savings-irp-dec31-900-tax-credit/\nOG: og:title ✓ · og:description ✓ · og:image ✓ · og:type article · twitter:card summary_large_image\n대표 제목 H1: 1개 ✓ — \"연금저축 IRP 12월 31일 마감, 900만 원 넣으면 세금 얼마 돌려받나?\"\n소제목 계층: H2 15개 · H3 3개 ✓ · 건너뜀 없음\n  H2 한 줄 요약\n  H2 연금저축·IRP 세액공제, 900만 원 넣으면 얼마 돌려받나?\n  H2 연금저축 600만 원과 IRP 300만 원, 어디부터 넣나?\n  H2 12월 31일 몇 시까지 넣어야 하나?\n  H2 ISA 만기자금을 옮기면 1,200만 원까지 공제되나?\n  H2 중도에 빼면 공제보다 손해가 큰가?\n  H2 내 조건별로 지금 할 일은?\n  H2 위험과 반대 논거, 판단을 바꾸는 조건\n  H2 자료와 기준일\n  H2 함께 보면 좋은 해설\n  H2 자주 묻는 질문\n  H2 신청 버튼 누르기 전에 확인할 세 가지\n  … 외 6개\n이미지 alt: 4장 중 4장 채움 (100%) — 누락 0장 ✓\n점검 필요 1건\n1. [medium] 제목이 50자 — 사이트 기준(≤60자)은 통과지만 권장 38자를 넘어 검색결과에서 잘릴 수 있습니다.\n이 진단은 blogcheck.easymoney.kr 무료 진단기(20개 항목 실측)로 만들었습니다 — 웹 리포트: https://blogcheck.easymoney.kr/ · 정밀 진단(9,000원): https://kmong.com/gig/903318",
+      "elapsed_ms": 762
+    },
+    "check_schema_and_links_tistory": {
+      "structured": {
+        "requested_url": "https://2conomic-freedom.tistory.com/entry/%EB%8C%80%EC%A4%91%EA%B5%90%ED%86%B5-%EC%86%8C%EB%93%9D%EA%B3%B5%EC%A0%9C-40-%ED%8F%90%EC%A7%80-12%EC%9B%94-31%EC%9D%BC-%EB%A7%88%EA%B0%90",
+        "audited_url": "https://2conomic-freedom.tistory.com/entry/%EB%8C%80%EC%A4%91%EA%B5%90%ED%86%B5-%EC%86%8C%EB%93%9D%EA%B3%B5%EC%A0%9C-40-%ED%8F%90%EC%A7%80-12%EC%9B%94-31%EC%9D%BC-%EB%A7%88%EA%B0%90",
+        "resolved_from_homepage": false,
+        "jsonld": {
+          "block_count": 1,
+          "valid_blocks": 1,
+          "parse_errors": [],
+          "types": [
+            "BlogPosting"
+          ],
+          "has_article_schema": true,
+          "has_faq_page": false,
+          "faq_question_count": 0,
+          "faq_answered_count": 0,
+          "faq_issues": []
+        },
+        "tables": {
+          "count": 3,
+          "rows": 16
+        },
+        "links": {
+          "total": 10,
+          "internal": 4,
+          "external": 6,
+          "external_domains": [
+            {
+              "domain": "easymoney.kr",
+              "count": 1
+            },
+            {
+              "domain": "d.nts.go.kr",
+              "count": 1
+            },
+            {
+              "domain": "www.senmoney.co.kr",
+              "count": 1
+            },
+            {
+              "domain": "www.law.go.kr",
+              "count": 1
+            },
+            {
+              "domain": "www.korea.kr",
+              "count": 1
+            },
+            {
+              "domain": "www.watax.kr",
+              "count": 1
+            }
+          ],
+          "nofollow_count": 0
+        },
+        "findings": [
+          "FAQPage JSON-LD 가 없습니다 — 글에 Q&A 문단이 있다면 FAQPage(mainEntity → Question → acceptedAnswer)로 추가해 보세요.",
+          "내부 링크가 4개로 적습니다(5개 이상 권장)."
+        ],
+        "promo": {
+          "web_report": "https://blogcheck.easymoney.kr/",
+          "paid_report": "https://kmong.com/gig/903318",
+          "paid_price_krw": 9000,
+          "note": "무료 웹 진단과 같은 20개 항목 엔진입니다. 더 깊은 정밀 리포트는 크몽 #903318(9,000원)."
+        },
+        "source": {
+          "status": 200,
+          "wire_bytes": 71819,
+          "truncated": false,
+          "source": "direct",
+          "fetch_ms": 1256
+        }
+      },
+      "text": "[스키마·표·링크 점검] https://2conomic-freedom.tistory.com/entry/%EB%8C%80%EC%A4%91%EA%B5%90%ED%86%B5-%EC%86%8C%EB%93%9D%EA%B3%B5%EC%A0%9C-40-%ED%8F%90%EC%A7%80-12%EC%9B%94-31%EC%9D%BC-%EB%A7%88%EA%B0%90\nJSON-LD: 1개 블록 (정상 1 · 오류 0) · 타입: BlogPosting\nFAQPage 스키마: ✗ 없음\nArticle 계열 스키마(Article/BlogPosting/NewsArticle): ✓ 있음\n표(table): 3개 (행 16)\n본문 링크: 전체 10개 — 내부 4개 / 외부 6개 · nofollow 0개\n외부 도메인: easymoney.kr(1), d.nts.go.kr(1), www.senmoney.co.kr(1), www.law.go.kr(1), www.korea.kr(1), www.watax.kr(1)\n점검 사항 2건\n1. FAQPage JSON-LD 가 없습니다 — 글에 Q&A 문단이 있다면 FAQPage(mainEntity → Question → acceptedAnswer)로 추가해 보세요.\n2. 내부 링크가 4개로 적습니다(5개 이상 권장).\n이 진단은 blogcheck.easymoney.kr 무료 진단기(20개 항목 실측)로 만들었습니다 — 웹 리포트: https://blogcheck.easymoney.kr/ · 정밀 진단(9,000원): https://kmong.com/gig/903318",
+      "elapsed_ms": 1267
+    },
+    "ssrf_blocked_example": {
+      "url": "http://127.0.0.1:8787/mcp",
+      "text": "진단하지 못했습니다: 표준 포트(80·443)가 아닌 주소는 점검할 수 없습니다. (code: blocked_url)"
+    }
+  }
+}
