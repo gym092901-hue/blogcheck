@@ -122,7 +122,15 @@ footer a{color:var(--green)}
 .fixsec h2{font-size:19px;letter-spacing:-.02em;margin:0 0 10px}
 .fixsec p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
 .fixsec a{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px}
+.mcp{margin-top:34px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+.mcp h2{font-size:17px;letter-spacing:-.02em;margin:0 0 4px}
+.mcp p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.mcp p b{color:var(--ink)}
+.mcprow{display:flex;gap:8px;align-items:stretch}
+.mcprow code{flex:1 1 auto;min-width:0;display:flex;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.mcprow button{flex:0 0 auto;font-size:14px;padding:10px 14px}
 @media (max-width:430px){.fixcta{margin:12px 14px 0;padding:12px 13px}}
+@media (max-width:430px){.mcp{padding:14px}.mcprow{flex-direction:column}.mcprow button{width:100%}}
 @media (max-width:430px){
   h1{font-size:26px}
   .report-head{gap:14px;padding:18px 18px 6px}
@@ -235,6 +243,15 @@ footer a{color:var(--green)}
     <details><summary>점수는 무엇을 보나요?</summary><p>제목·설명·소제목 구조, 본문 분량, 이미지 설명(alt), 내부 링크, 키워드 일치도 등 검색 노출에 직접 영향을 주는 항목을 실측합니다.</p></details>
     <details><summary>진단 결과가 저장되나요?</summary><p>아니요. 진단은 브라우저에서만 계산되고 서버에 저장하지 않습니다.</p></details>
   </div>
+
+  <section class="mcp" id="mcp">
+    <h2>ChatGPT·Claude·Cursor에서 무료로 연결하기 (MCP)</h2>
+    <p>AI 앱에 아래 주소를 넣으면 대화창에서 같은 진단을 바로 씁니다. <b>무인증 · 읽기 전용 3툴</b></p>
+    <div class="mcprow">
+      <code id="mcpUrl">https://blogcheck-mcp.vercel.app/mcp</code>
+      <button id="mcpCopy" class="ghost" type="button">주소 복사</button>
+    </div>
+  </section>
 
   <footer>
     블로그 진단 · <a href="https://easymoney.kr/">easymoney.kr</a> 에서 만듭니다.<br>
@@ -623,6 +640,24 @@ footer a{color:var(--green)}
     var text = "내 블로그 진단 점수: " + (result.dataset.score||"") + "점 — blogcheck.easymoney.kr";
     if(navigator.clipboard){ navigator.clipboard.writeText(text).then(function(){ toast("링크를 복사했어요"); }); }
     else { toast("주소를 복사해 주세요: blogcheck.easymoney.kr"); }
+  });
+
+  $("#mcpCopy").addEventListener("click", function(){
+    var text = $("#mcpUrl").textContent.trim();
+    function done(ok){ toast(ok ? "MCP 주소를 복사했어요" : "주소를 길게 눌러 복사해 주세요"); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else { fallback(); }
   });
 
   $("#againBtn").addEventListener("click", function(){
