@@ -7,7 +7,7 @@
 - **표준 라이브러리만** — Python 3.10+ (Vercel 런타임 3.12). `requirements.txt` 의존성 없음. 로컬 `server.py` 와 Vercel `api/mcp.py` 가 같은 코어(`mcp_server/server_core.py`)를 씁니다.
 - **읽기 전용 · 무저장** — 요청 URL·IP·진단 결과를 어디에도 저장/로그하지 않습니다(IP 는 레이트리밋 카운터용으로만 프로세스 메모리에 해시로 보관).
 
-> 상태: 2026-12-28 로컬 검증 완료(25/25). **외부 배포·GitHub push 는 아직 하지 않았습니다** — 배포 절차는 [DEPLOY.md](DEPLOY.md).
+> 상태: 2026-12-28 로컬 검증(25/25) 후 **Vercel 공개 배포 완료** — 엔드포인트 **`https://blogcheck-mcp.vercel.app/mcp`** (무인증 공개, Function Region Seoul `icn1`). 배포 경위는 [DEPLOY.md](DEPLOY.md).
 
 ---
 
@@ -139,31 +139,31 @@ curl -s $BASE/health
 
 ## 4. AI 클라이언트 연결법 (배포 후 URL 기준)
 
-배포되면 엔드포인트는 `https://mcp.easymoney.kr/mcp` (또는 Vercel 기본 주소 `https://<project>.vercel.app/mcp`)입니다. OAuth·로그인 없이 URL 만 넣으면 붙습니다.
+현재 공개 엔드포인트는 **`https://blogcheck-mcp.vercel.app/mcp`** (Vercel 프로젝트 `blogcheck-mcp`, Production Branch `main`)입니다. OAuth·로그인 없이 URL 만 넣으면 붙습니다. (커스텀 도메인 `mcp.easymoney.kr` 은 아직 연결하지 않았습니다.)
 
 **Claude Desktop** — `claude_desktop_config.json` 에 추가(설정 → Developer → Edit Config):
 
 ```json
 {
   "mcpServers": {
-    "blogcheck": { "type": "http", "url": "https://mcp.easymoney.kr/mcp" }
+    "blogcheck": { "type": "http", "url": "https://blogcheck-mcp.vercel.app/mcp" }
   }
 }
 ```
 
-**Claude.ai / Claude 앱(웹)** — Settings → Connectors → **Add custom connector** → 이름 `blogcheck`, URL `https://mcp.easymoney.kr/mcp` (OAuth 없음 → 그대로 저장).
+**Claude.ai / Claude 앱(웹)** — Settings → Connectors → **Add custom connector** → 이름 `blogcheck`, URL `https://blogcheck-mcp.vercel.app/mcp` (OAuth 없음 → 그대로 저장).
 
 **Cursor** — `~/.cursor/mcp.json` (또는 프로젝트 `.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
-    "blogcheck": { "url": "https://mcp.easymoney.kr/mcp" }
+    "blogcheck": { "url": "https://blogcheck-mcp.vercel.app/mcp" }
   }
 }
 ```
 
-**ChatGPT(커넥터 지원 버전)** — Settings → Connectors(개발자 모드) → Create → MCP 서버 URL 에 `https://mcp.easymoney.kr/mcp`.
+**ChatGPT(커넥터 지원 버전)** — Settings → Connectors(개발자 모드) → Create → MCP 서버 URL 에 `https://blogcheck-mcp.vercel.app/mcp`.
 
 **로컬 서버를 그대로 붙일 때**(같은 PC): URL 에 `http://127.0.0.1:8787/mcp` 를 넣습니다. `server.py` 는 기본으로 `127.0.0.1` 에만 바인딩합니다.
 

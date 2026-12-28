@@ -1,6 +1,11 @@
 # 공개 배포 절차 — blogcheck MCP (`/mcp`)
 
-> 이 문서는 **아직 실행하지 않은** 배포 단계입니다. 로컬 검증(25/25)까지만 끝났고, GitHub push · Vercel 배포 · DNS 변경은 사용자 확인 뒤에 진행합니다.
+> **2026-12-28 배포 완료** — Vercel 프로젝트 `blogcheck-mcp` (팀 `ace-s-projects10`, Production Branch `main`, Function Region Seoul `icn1`, 무인증 공개).
+> 공개 엔드포인트: **`https://blogcheck-mcp.vercel.app/mcp`**
+> · GitHub `gym092901-hue/blogcheck` 의 새 `main` 브랜치에 push (`gh-pages` 브랜치는 그대로 — GitHub Pages `blogcheck.easymoney.kr` 무영향).
+> · `blogcheck.vercel.app` 은 다른 Vercel 계정이 이미 쓰고 있어 프로젝트 이름을 `blogcheck-mcp` 로 정했습니다. 커스텀 도메인 `mcp.easymoney.kr` 은 아직 연결하지 않았습니다.
+
+> 아래는 배포 전에 정리한 절차 문서입니다(실제 실행은 위와 같이 완료).
 
 ## 0. 현재 `blogcheck.easymoney.kr` 실측 (2026-12-28)
 
